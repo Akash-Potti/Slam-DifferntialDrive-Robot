@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<robot name="mobile_robot">
+
+  <!-- ================= MATERIALS ================= -->
+  <material name="blue">
+    <color rgba="0 0 0.8 1"/>
+  </material>
+
+  <material name="white">
+    <color rgba="1 1 1 1"/>
+  </material>
+
+  <material name="black">
+    <color rgba="0 0 0 1"/>
+  </material>
+
+  <material name="green">
+    <color rgba="0.0 0.8 0.0 1.0"/>
+  </material>
+
+  <!-- ================= BASE LINK ================= -->
+  <link name="base_link">
+
+    <visual>
+      <origin xyz="0.03 0 -0.03" rpy="0 0 0"/>
+      <geometry>
+        <!-- Chassis box: approx size -->
+        <box size="0.30 0.20 0.06"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0.03 0 -0.03"/>
+      <geometry>
+        <box size="0.30 0.20 0.06"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="5.0"/>
+      <inertia
+        ixx="0.12" ixy="0" ixz="0"
+        iyy="0.12" iyz="0"
+        izz="0.20"/>
+    </inertial>
+
+  </link>
+
+  <!-- ================= RIGHT WHEEL ================= -->
+  <link name="right_wheel">
+    <visual>
+      <origin xyz="0.11 -0.10 -0.04" rpy="1.5708 0 0"/>
+      <geometry>
+        <!-- Wheel -->
+        <cylinder radius="0.035" length="0.03"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0.11 -0.10 -0.04" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.035" length="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="right_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ================= LEFT WHEEL ================= -->
+  <link name="left_wheel">
+    <visual>
+      <origin xyz="0.11 0.10 -0.04" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.035" length="0.03"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0.11 0.10 -0.04" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.035" length="0.03"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ================= LIDAR ================= -->
+  <link name="laser">
+    <visual>
+      <origin xyz="0.10 0 0.02" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.035" length="0.05"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0.10 0 0.09"/>
+      <geometry>
+        <cylinder radius="0.035" length="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+</robot>
